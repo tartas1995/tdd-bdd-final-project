@@ -112,6 +112,21 @@ describe('Product Model', () => {
     products = await Product.findAll();
     expect(products.length).toBe(0);
   });
+  test('should list all products in the database', async () => {
+    let products = await Product.findAll();
+    expect(products.length).toBe(0);
+    
+    // Create 5 Products
+    for (let i = 0; i < 5; i++) {
+      const productData = ProductFactory.build();
+      delete productData.id;
+      await Product.create(productData);
+    }
+    
+    // See if we get back 5 products
+    products = await Product.findAll();
+    expect(products.length).toBe(5);
+  });
 
   
   
