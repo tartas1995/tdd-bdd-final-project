@@ -139,6 +139,18 @@ describe('Product Model', () => {
       expect(product.name).toBe(name);
     }
   });
+  test('should find products by availability', async () => {
+    const products = await ProductFactory.createList(10);
+    const available = products[0].available;
+    const count = products.filter(product => product.available === available).length;
+    
+    const found = await Product.findByAvailability(available);
+    expect(found.length).toBe(count);
+    
+    for (const product of found) {
+      expect(product.available).toBe(available);
+    }
+  });
 
   
   
