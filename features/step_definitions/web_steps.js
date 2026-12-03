@@ -120,3 +120,9 @@ Then('I should see {string} in the results', async function (text) {
   assert.ok(resultsText.includes(text), `Expected to see "${text}" in search results.`);
 });
 
+Then('I should not see {string} in the results', async function (text) {
+  await driver.wait(until.elementLocated(By.id('search_results')), 10000);
+  const resultsContainer = await driver.findElement(By.id('search_results'));
+  const resultsText = await resultsContainer.getText();
+  assert.ok(!resultsText.includes(text), `Expected not to see "${text}" in search results.`);
+});
