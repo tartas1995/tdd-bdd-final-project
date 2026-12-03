@@ -108,5 +108,10 @@ When('I change {string} to {string}', async function (fieldName, newValue) {
   await field.sendKeys(newValue);
 });
 
+When('I press the {string} button', async function (buttonText) {
+  const button = await getButton(buttonText);
+  await button.click();
+  await driver.sleep(500);
+});
 
 
