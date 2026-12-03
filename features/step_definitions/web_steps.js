@@ -114,4 +114,9 @@ When('I press the {string} button', async function (buttonText) {
   await driver.sleep(500);
 });
 
+Then('I should see {string} in the results', async function (text) {
+  const resultsContainer = await driver.wait(until.elementLocated(By.id('search_results')), 10000);
+  const resultsText = await resultsContainer.getText();
+  assert.ok(resultsText.includes(text), `Expected to see "${text}" in search results.`);
+});
 
