@@ -129,6 +129,11 @@ describe('Product Routes', () => {
   
     expect(response.body.name).toBe(testProduct.name);
   });
+  test('should not get a product that is not found', async () => {
+      await request(app)
+        .get(`${BASE_URL}/99999`)
+        .expect(404);
+    });
 
   
 });
