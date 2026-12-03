@@ -95,6 +95,23 @@ describe('Product Model', () => {
     expect(products[0].id).toBe(originalId);
     expect(products[0].description).toBe("testing");
   });
+  test('should delete a product', async () => {
+    await Product.destroy({ where: {}, truncate: true, cascade: true, force: true, restartIdentity: true });
+    const productsAfterInitialClean = await Product.findAll();
+
+    const { id, ...dataToCreate } = ProductFactory.build();
+    
+    const savedProduct = await Product.create(dataToCreate);
+
+    // await new Promise(resolve => setTimeout(resolve, 0)); // Micro-delay removed
+    let products = await Product.findAll();
+    expect(products.length).toBe(1);
+    
+    // delete the product and make sure it isn't in the database
+    await savedProduct.destroy();
+    products = await Product.findAll();
+    expect(products.length).toBe(0);
+  });
 
   
   
