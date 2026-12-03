@@ -174,6 +174,28 @@ describe('Product Routes', () => {
         .expect(400);
     });
   });
+  describe('DELETE Product', () => {
+    test('should delete a product', async () => {
+      const products = await createProducts(1);
+      const product = products[0];
+
+      await request(app)
+        .delete(`${BASE_URL}/${product.id}`)
+        .expect(204);
+
+      // Verify it's gone
+      await request(app)
+        .get(`${BASE_URL}/${product.id}`)
+        .expect(404);
+    });
+    test('should return 404 when deleting a non-existent product', async () => {
+      await request(app)
+        .delete(`${BASE_URL}/99999`)
+        .expect(404);
+    });
+  
+
+	});
 
   
 });
