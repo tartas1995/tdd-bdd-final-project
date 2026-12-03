@@ -130,10 +130,50 @@ describe('Product Routes', () => {
     expect(response.body.name).toBe(testProduct.name);
   });
   test('should not get a product that is not found', async () => {
+    await request(app)
+      .get(`${BASE_URL}/99999`)
+      .expect(404);
+  });
+  describe('UPDATE Product', () => {
+    test('should update a product', async () => {
+      const products = await createProducts(1);
+      const productToUpdate = products[0];
+      const updatePayload = {
+        name: 'Updated Name',
+        description: 'Updated Description',
+        price: '123.45',
+        category: productToUpdate.category,
+        available: !productToUpdate.available
+      };
+
+      const response = await request(app)
+        .put(`${BASE_URL}/${productToUpdate.id}`)
+        .send(updatePayload)
+        .expect(200);
+
+      expect(response.body.id).toBe(productToUpdate.id);
+      expect(response.body.name).toBe(updatePayload.name);
+      expect(response.body.price).toBe(parseFloat(updatePayload.price));
+      expect(response.body.available).toBe(updatePayload.available);
+    });
+    test('should return 404 when updating a non-existent product', async () => {
+      const updatedData = ProductFactory.build();
       await request(app)
-        .get(`${BASE_URL}/99999`)
+        .put(`${BASE_URL}/99999`)
+        .send(updatedData)
         .expect(404);
     });
+    test('should return 400 on validation error during update', async () => {
+      const products = await createProducts(1);
+      const product = products[0];
+      const invalidUpdateData = { name: '' }; // Invalid name
+
+      await request(app)
+        .put(`${BASE_URL}/${product.id}`)
+        .send(invalidUpdateData)
+        .expect(400);
+    });
+  });
 
   
 });
