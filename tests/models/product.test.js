@@ -57,6 +57,22 @@ describe('Product Model', () => {
   //
   // ADD YOUR TEST CASES HERE
   //
+  describe('Product Model - Read', () => {
+    test('should read a product', async () => {
+        const productData = ProductFactory.build();
+        delete productData.id;
+        
+        const savedProduct = await Product.create(productData);
+        expect(savedProduct.id).toBeDefined();
+        
+        // Fetch it back
+        const foundProduct = await Product.findByPk(savedProduct.id);
+        expect(foundProduct.id).toBe(savedProduct.id);
+        expect(foundProduct.name).toBe(productData.name);
+        expect(foundProduct.description).toBe(productData.description);
+        expect(parseFloat(foundProduct.price)).toBe(productData.price);
+      });
+  });
 
   
   
