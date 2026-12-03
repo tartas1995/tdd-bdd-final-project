@@ -73,6 +73,28 @@ describe('Product Model', () => {
         expect(parseFloat(foundProduct.price)).toBe(productData.price);
       });
   });
+  test('should update a product', async () => {
+    const productData = ProductFactory.build();
+    delete productData.id;
+    
+    const savedProduct = await Product.create(productData);
+    expect(savedProduct.id).toBeDefined();
+    
+    // Change it and save it
+    savedProduct.description = "testing";
+    const originalId = savedProduct.id;
+    await savedProduct.save();
+    
+    expect(savedProduct.id).toBe(originalId);
+    expect(savedProduct.description).toBe("testing");
+    
+    // Fetch it back and make sure the id hasn't changed
+    // but the data did change
+    const products = await Product.findAll();
+    expect(products.length).toBe(1);
+    expect(products[0].id).toBe(originalId);
+    expect(products[0].description).toBe("testing");
+  });
 
   
   
